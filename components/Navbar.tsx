@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={cls(montserrat.className, "pt-4 sm:pt-8 sticky top-0 z-30 backdrop-blur-md bg-[#161616]/80")}>
+      <nav className={cls(montserrat.className, "pt-4 sm:pt-8 pb-3 sticky top-0 z-30 backdrop-blur-md bg-[#161616]/80")}>
         <div className="flex items-center justify-between px-4 sm:hidden">
           <span className="text-xl font-bold text-transparent bg-gradient-to-r bg-clip-text from-[#BF953F] via-[#FCF6ba] to-[#AA771c]">007</span>
           <button
