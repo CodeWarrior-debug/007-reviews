@@ -17,6 +17,11 @@ vi.mock('next/link', () => ({
   default: ({ children, href, className }: { children: React.ReactNode; href: string; className?: string }) => <a href={href} className={className}>{children}</a>,
 }))
 
+// next/head is inert outside Next, so render its children for React to hoist.
+vi.mock('next/head', () => ({
+  default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}))
+
 vi.mock('next/font/google', () => ({
   Montserrat: () => ({ className: 'mock-montserrat-font' }),
 }))
@@ -280,6 +285,11 @@ describe('MovieDetail Page', () => {
     render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
     expect(screen.getByText('Not yet rated')).toBeInTheDocument()
     expect(screen.queryByText('0.0 / 10')).not.toBeInTheDocument()
+  })
+
+  it('should name the browser tab after the movie', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(document.title).toBe('Skyfall | 007-Reviews')
   })
 
   it('should display formatted release date', () => {

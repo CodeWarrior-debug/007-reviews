@@ -19,6 +19,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
+        <title>007-Reviews</title>
         <link rel="icon" href="/favicon/favicon.ico" />
       </Head>
 

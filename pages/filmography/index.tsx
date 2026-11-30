@@ -1,3 +1,4 @@
+import Head from "next/head";
 import Card from "../../components/Card";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
@@ -15,6 +16,9 @@ export default function Filmography({ movies }: FilmographyProps) {
 
   return (
     <>
+      <Head>
+        <title>Cinematography | 007-Reviews</title>
+      </Head>
       <div className="bg-[#161616] text-white ">
         <Navbar />
 

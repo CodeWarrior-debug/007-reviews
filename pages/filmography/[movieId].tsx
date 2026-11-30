@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import cls from "classnames";
 import Link from "next/link";
 import Image from "next/image";
+import Head from "next/head";
 import numeral from "numeral";
 import { useRef, useState, useEffect } from "react";
 import { getFirestore, getDoc, doc, updateDoc } from "firebase/firestore";
@@ -134,6 +135,10 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
 
   return (
     <>
+      <Head>
+        <title>{`${movieFacts.title} | 007-Reviews`}</title>
+      </Head>
+
       <dialog>
         <span> Use a number equal to or between 0 and 10.</span>
       </dialog>

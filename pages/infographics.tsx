@@ -1,4 +1,5 @@
 import cls from "classnames";
+import Head from "next/head";
 import Footer from "../components/Footer";
 import React from "react";
 
@@ -204,6 +205,9 @@ const Infographics = ({
 
   return (
     <>
+      <Head>
+        <title>Infographics | 007-Reviews</title>
+      </Head>
       <div className="bg-[#161616] min-h-screen w-full text-white">
         {/* Outside the padded grid so it can stick for the whole page. */}
         <Navbar />

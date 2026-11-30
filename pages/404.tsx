@@ -1,10 +1,14 @@
 import React from "react";
 import Link from "next/link";
+import Head from "next/head";
 import Navbar from "../components/Navbar";
 
 const Custom404: React.FC = () => {
   return (
     <>
+      <Head>
+        <title>Page Not Found | 007-Reviews</title>
+      </Head>
       <div className="bg-[#161616] text-white min-h-screen">
         <Navbar />
         <div className="grid place-items-center min-h-[80vh]">
