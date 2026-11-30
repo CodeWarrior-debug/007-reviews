@@ -41,9 +41,9 @@ vi.mock('../../components/Footer', () => ({
 }))
 
 vi.mock('../../components/OneMovieReview', () => ({
-  default: ({ userReview, audienceReview }: { userReview: number; audienceReview: number }) => (
+  default: ({ userReview, audienceReview }: { userReview: number | null; audienceReview: number }) => (
     <div data-testid="review-chart">
-      User: {userReview}, Audience: {audienceReview}
+      User: {userReview ?? 'none'}, Audience: {audienceReview}
     </div>
   ),
 }))
@@ -269,6 +269,11 @@ describe('MovieDetail Page', () => {
     await waitFor(() => {
       expect(dialog.show).toHaveBeenCalled()
     })
+  })
+
+  it('should tell the rating chart when there is no user rating', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(screen.getByTestId('review-chart')).toHaveTextContent('User: none')
   })
 
   it('should display formatted release date', () => {

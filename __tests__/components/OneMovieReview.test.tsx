@@ -112,4 +112,16 @@ describe('OneMovieReview', () => {
     const data = JSON.parse(screen.getByTestId('chart-data').textContent || '[]')
     expect(parseFloat(data[2])).toBe(2.0)
   })
+
+  const chartData = () => JSON.parse(screen.getByTestId('chart-data').textContent || '[]')
+
+  it('should leave Me and Differential empty when there is no user rating', () => {
+    render(<OneMovieReview userReview={null} audienceReview={7.0} />)
+    expect(chartData()).toEqual([null, '7.0', null])
+  })
+
+  it('should treat a rating of 0 as a real rating', () => {
+    render(<OneMovieReview userReview={0} audienceReview={7.0} />)
+    expect(chartData()).toEqual(['0.0', '7.0', '7.0'])
+  })
 })

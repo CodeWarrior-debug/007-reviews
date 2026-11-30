@@ -212,7 +212,9 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
 
               <div className="bg-[#252429] rounded-2xl w-[85%] mvID1:w-[400px] mvID1:h-[200px]">
                 <OneMovieReview
-                  userReview={parseFloat(review) || 0}
+                  userReview={
+                    Number.isNaN(parseFloat(review)) ? null : parseFloat(review)
+                  }
                   audienceReview={parseFloat(
                     movieFacts.vote_average.toString()
                   )}

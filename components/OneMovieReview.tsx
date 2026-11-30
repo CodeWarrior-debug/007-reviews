@@ -5,7 +5,8 @@ import ChartDataLabels from "chartjs-plugin-datalabels";
 ChartJS.register(ChartDataLabels);
 
 interface OneMovieReviewProps {
-  userReview: number;
+  /** null when the viewer has not rated the movie; 0 is a real rating. */
+  userReview: number | null;
   audienceReview: number;
 }
 
@@ -48,9 +49,9 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
           return getGradient(ctx, chartArea);
         },
         data: [
-          userReview || 0,
+          userReview,
           audienceReview,
-          Math.abs(userReview - audienceReview),
+          userReview === null ? null : Math.abs(userReview - audienceReview),
         ],
       },
     ],
@@ -63,9 +64,11 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
         {
           label: "Rating (out of 10)",
           data: [
-            userReview.toFixed(1),
+            userReview === null ? null : userReview.toFixed(1),
             audienceReview.toFixed(1),
-            Math.abs(userReview - audienceReview).toFixed(1),
+            userReview === null
+              ? null
+              : Math.abs(userReview - audienceReview).toFixed(1),
           ] as unknown as number[],
           backgroundColor: function (context: ScriptableContext<"bar">) {
             const chart = context.chart;
