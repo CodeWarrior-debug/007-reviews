@@ -43,7 +43,7 @@ const AuthDetails: React.FC = () => {
           </div>
         </>
       ) : (
-        <p className="bg-[#252429] text-white text-xl p-2 rounded-lg ring-1 ring-[#BF953F]/30 font-semibold">
+        <p className="text-gray-400 text-base">
           Currently Signed Out
         </p>
       )}
