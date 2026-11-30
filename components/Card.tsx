@@ -28,14 +28,14 @@ export default function Card(props: CardProps) {
       <Link
         href={`./filmography/${movieId}`}
         key={movieId.toString()}
-        className="bg-[#1e1e1e] border border-[#3a3a3a] shadow-lg shadow-black/40 transition-all duration-300 rounded-2xl hover:border-[#8A8D8F] hover:shadow-xl hover:scale-105 aspect-[380/196] max-h-[11rem]"
+        className="bg-[#1e1e1e] border border-[#3a3a3a] shadow-lg shadow-black/40 transition-all duration-300 rounded-2xl hover:border-[#8A8D8F] hover:shadow-xl hover:scale-105 aspect-[380/196] max-h-[11rem] overflow-clip"
       >
         <div className="grid grid-cols-8 min-w-[340px] gap-2 rounded-md border-none  ">
           <div className="col-span-3 flex items-center shrink-0 relative">
             <Image
               src={poster_path}
               alt={title}
-              className="bg-cover rounded-l-2xl min-h-[11rem] max-h-[11rem]"
+              className="object-cover rounded-l-2xl min-h-[11rem] max-h-[11rem]"
               width={123}
               height={176}
               sizes="(max-width: 5160px) 20vw"
