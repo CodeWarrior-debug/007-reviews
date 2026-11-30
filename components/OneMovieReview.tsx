@@ -27,10 +27,9 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
     if (!gradient || width !== chartWidth || height !== chartHeight) {
       width = chartWidth;
       height = chartHeight;
-      gradient = ctx.createLinearGradient(0, 0, 0, 450);
-      gradient.addColorStop(0, "rgba(255, 0,0, 0.5)");
-      gradient.addColorStop(0.5, "rgba(255, 0, 0, 0.25)");
-      gradient.addColorStop(1, "rgba(255, 0, 0, 0)");
+      gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      gradient.addColorStop(0, "rgba(255, 0, 0, 0.95)");
+      gradient.addColorStop(1, "rgba(255, 0, 0, 0.8)");
     }
     return gradient;
   };
