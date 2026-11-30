@@ -204,65 +204,66 @@ const Infographics = ({
 
   return (
     <>
-      <div className="bg-[#161616] p-4 sm:p-12 h-full min-h-screen w-full text-white grid grid-cols-12 ">
-        <div className="col-span-12">
-          <Navbar />
-        </div>
-        <div className="col-span-12">
-          <h1
-            className={cls(
-              montserrat.className,
-              "text-xl mvID4:text-4xl font-extrabold mt-8 mb-12 text-center"
-            )}
-          >
-            007 INFOGRAPHICS
-          </h1>
-        </div>
-        <div className="col-span-0 "></div>
-
-        <div className="grid w-full col-span-12 place-items-center">
-          <h3
-            className={cls(
-              montserrat.className,
-              "text-white text-center mb-8"
-            )}
-          >
-            {" "}
-            Hover/Touch Graphs For Details{" "}
-          </h3>
-
-          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsRatings}
-                data={dataRatings}
-                className="max-h-[500px]"
-              />
-            </div>
+      <div className="bg-[#161616] min-h-screen w-full text-white">
+        {/* Outside the padded grid so it can stick for the whole page. */}
+        <Navbar />
+        <div className="grid grid-cols-12 px-4 pb-4 sm:px-12 sm:pb-12">
+          <div className="col-span-12">
+            <h1
+              className={cls(
+                montserrat.className,
+                "text-xl mvID4:text-4xl font-extrabold mt-8 mb-12 text-center"
+              )}
+            >
+              007 INFOGRAPHICS
+            </h1>
           </div>
-          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsVotes}
-                data={dataVotes}
-                className="max-h-[500px]"
-              />
+          <div className="col-span-0 "></div>
+
+          <div className="grid w-full col-span-12 place-items-center">
+            <h3
+              className={cls(
+                montserrat.className,
+                "text-white text-center mb-8"
+              )}
+            >
+              {" "}
+              Hover/Touch Graphs For Details{" "}
+            </h3>
+
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsRatings}
+                  data={dataRatings}
+                  className="max-h-[500px]"
+                />
+              </div>
             </div>
-          </div>
-          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsPopularity}
-                data={dataPopularity}
-                className="max-h-[500px]"
-              />
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsVotes}
+                  data={dataVotes}
+                  className="max-h-[500px]"
+                />
+              </div>
             </div>
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsPopularity}
+                  data={dataPopularity}
+                  className="max-h-[500px]"
+                />
+              </div>
+            </div>
+
+            <Footer />
           </div>
 
-          <Footer />
+          <div className="col-span-0 "></div>
         </div>
-
-        <div className="col-span-0 "></div>
       </div>
     </>
   );
