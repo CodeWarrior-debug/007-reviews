@@ -182,7 +182,7 @@ const Infographics = ({
 
   return (
     <>
-      <div className="bg-[#161616] p-12 h-full min-h-screen w-full text-white grid grid-cols-12 ">
+      <div className="bg-[#161616] p-4 sm:p-12 h-full min-h-screen w-full text-white grid grid-cols-12 ">
         <div className="col-span-12">
           <Navbar />
         </div>
@@ -209,7 +209,7 @@ const Infographics = ({
             Hover/Touch Graphs For Details{" "}
           </h3>
 
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
+          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
             <div className="min-w-[600px]">
               <Bar
                 options={optionsRatings}
@@ -218,7 +218,7 @@ const Infographics = ({
               />
             </div>
           </div>
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
+          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
             <div className="min-w-[600px]">
               <Bar
                 options={optionsVotes}
@@ -227,7 +227,7 @@ const Infographics = ({
               />
             </div>
           </div>
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
+          <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
             <div className="min-w-[600px]">
               <Bar
                 options={optionsPopularity}
