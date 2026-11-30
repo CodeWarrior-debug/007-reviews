@@ -62,10 +62,10 @@ const Infographics = ({
           minRotation: 45,
         },
       },
-      y: { min: 0, max: 10 },
+      y: { min: 0, max: 10, ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -106,9 +106,10 @@ const Infographics = ({
           minRotation: 45,
         },
       },
+      y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -150,9 +151,10 @@ const Infographics = ({
           minRotation: 45,
         },
       },
+      y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
       datalabels: {
         color: "#fff",
         rotation: 270,
