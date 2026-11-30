@@ -75,6 +75,7 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Reviews by Movie",
+        align: "start" as const,
         color: "#fff",
         font: { size: 24 },
       },
@@ -118,6 +119,7 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Votes by Movie (TMDB)",
+        align: "start" as const,
         color: "#fff",
         font: { size: 24 },
       },
@@ -160,6 +162,7 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Trending Score (TMDB) by Movie",
+        align: "start" as const,
         color: "#fff",
         font: { size: 24 },
       },
