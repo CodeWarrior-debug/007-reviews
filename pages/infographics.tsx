@@ -26,6 +26,12 @@ const Infographics = ({
 
   let width: number, height: number, gradient: CanvasGradient;
 
+  // The longest title renders about 18x as wide as its font size, so scale it
+  // to the screen: 24px where that fits, smaller on phones.
+  const titleFont = () => ({
+    size: Math.min(24, Math.floor((window.innerWidth - 32) / 18)),
+  });
+
   const getGradient = (
     ctx: CanvasRenderingContext2D,
     chartArea: ChartArea
@@ -65,7 +71,11 @@ const Infographics = ({
       y: { min: 0, max: 10, ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -76,7 +86,7 @@ const Infographics = ({
         text: "007 Reviews by Movie",
         align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
@@ -109,7 +119,11 @@ const Infographics = ({
       y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -121,7 +135,7 @@ const Infographics = ({
         text: "007 Votes by Movie (TMDB)",
         align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
@@ -154,7 +168,11 @@ const Infographics = ({
       y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const, labels: { color: "#C0C2C9" } },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -165,7 +183,7 @@ const Infographics = ({
         text: "007 Trending Score (TMDB) by Movie",
         align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
