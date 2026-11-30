@@ -81,7 +81,7 @@ export default function Navbar() {
                   router.pathname === link.href && "font-extrabold"
                 )}
               >
-                {link.href === "/" ? <h2>{link.label}</h2> : link.label}
+                {link.label}
                 <span className={cls(
                   "absolute bottom-0 left-0 w-full h-0.5 bg-[#BF953F] transition-transform duration-300 origin-left",
                   router.pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
