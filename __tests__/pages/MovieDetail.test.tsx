@@ -276,6 +276,12 @@ describe('MovieDetail Page', () => {
     expect(screen.getByTestId('review-chart')).toHaveTextContent('User: none')
   })
 
+  it('should say a movie with no audience score is not yet rated', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
+    expect(screen.getByText('Not yet rated')).toBeInTheDocument()
+    expect(screen.queryByText('0.0 / 10')).not.toBeInTheDocument()
+  })
+
   it('should display formatted release date', () => {
     render(<MovieId movieFacts={mockMovieFacts} />)
     expect(screen.getByText(/October 26, 2012/i)).toBeInTheDocument()

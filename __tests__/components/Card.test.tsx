@@ -126,4 +126,10 @@ describe('Card', () => {
     const overview = screen.getByText(mockProps.overview)
     expect(overview).toHaveClass('hover:line-clamp-none', 'hover:h-28', 'hover:overflow-y-auto')
   })
+
+  it('should say a film with no audience score is not yet rated', () => {
+    render(<Card {...{ ...mockProps, release_date: '', vote_average: 0 }} />)
+    expect(screen.getByText('Not yet rated')).toBeInTheDocument()
+    expect(screen.queryByText('0.0 ★')).not.toBeInTheDocument()
+  })
 })

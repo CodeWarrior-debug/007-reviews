@@ -325,7 +325,9 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Avg Rating</p>
                   </div>
                   <div className="mb-3 ">
-                    {numeral(movieFacts.vote_average).format("0.0")} / 10
+                    {movieFacts.vote_average
+                      ? `${numeral(movieFacts.vote_average).format("0.0")} / 10`
+                      : "Not yet rated"}
                   </div>
                 </div>
               </div>
