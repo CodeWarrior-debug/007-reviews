@@ -230,11 +230,11 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                   name="rating"
                   min="0"
                   max="10"
-                  className="w-10 h-6 text-sm font-semibold text-center text-black rounded "
+                  className="w-12 h-11 mvID2:w-10 mvID2:h-6 text-sm font-semibold text-center text-black rounded "
                   ref={reviewRef}
                 ></input>
                 <button
-                  className="p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
+                  className="h-11 mvID2:h-auto p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
                   onClick={handleUpdateClick}
                 >
                   Update Review
