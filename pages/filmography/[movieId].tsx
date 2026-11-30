@@ -264,7 +264,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
           >
             <div className="bg-blend-darken bg-black/70 backdrop-blur-sm rounded-3xl w-[calc(100%-4rem)] mvID3:w-[calc(100%-12rem)] mvID2:w-1/2 p-4 pt-2 min-w-[143px] flex flex-col mb-16 items-between">
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Movie</p>
                   </div>
@@ -273,7 +273,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Run Time</p>
                   </div>
@@ -284,7 +284,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Release Date</p>
                   </div>
@@ -295,7 +295,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Revenue</p>
                   </div>
@@ -306,7 +306,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Profit</p>
                   </div>
@@ -320,7 +320,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold ">
                     <p>Avg Rating</p>
                   </div>
@@ -333,7 +333,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Votes</p>
                   </div>
@@ -344,7 +344,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>TMDB Trend Score</p>
                   </div>
@@ -356,7 +356,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Movie Budget</p>
                   </div>
