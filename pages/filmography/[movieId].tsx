@@ -243,11 +243,10 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                 ""
               ) : (
                 <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
-                  <h3 className="font-[600] text-white text-base text-center mb-8">
+                  <h3 className="font-[600] text-white text-base text-center">
                     Reviews Will Save If Signed In. &emsp; &emsp;
                     <Link href="/login" className="underline">
-                      {" "}
-                      SIGN IN{" "}
+                      SIGN IN
                     </Link>
                   </h3>
                 </div>
