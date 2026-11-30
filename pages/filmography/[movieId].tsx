@@ -201,8 +201,8 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
           )}
         >
           <div className="flex flex-row w-full mvID1:w-3/5">
-            <div className="grid pl-8 pr-8 mvID3:pr-24 mvID3:pl-24 place-items-center">
-              <div className="w-4/5 p-4 mb-8 bg-black/70 backdrop-blur-sm bg-blend-darken rounded-3xl">
+            <div className="grid w-full mvID2:w-auto pl-8 pr-8 mvID3:pr-24 mvID3:pl-24 place-items-center">
+              <div className="w-full mvID2:w-4/5 p-4 mb-8 bg-black/70 backdrop-blur-sm bg-blend-darken rounded-3xl">
                 <p> In {movieFacts.title}... </p>
                 <br />
                 <p> {movieFacts.tagline} </p>
@@ -210,7 +210,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                 <p className=""> {movieFacts.overview} </p>
               </div>
 
-              <div className="bg-[#252429] rounded-2xl w-[85%] mvID1:w-[400px] mvID1:h-[200px]">
+              <div className="bg-[#252429] rounded-2xl w-full mvID2:w-[85%] mvID1:w-[400px] mvID1:h-[200px]">
                 <OneMovieReview
                   userReview={
                     Number.isNaN(parseFloat(review)) ? null : parseFloat(review)
@@ -220,7 +220,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                   )}
                 />
               </div>
-              <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-76 flex flex-row items-center">
+              <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-full mvID2:w-auto flex flex-row items-center justify-center">
                 <label className="font-[600] mr-1 mvID4:mr-2 text-xs mvID2:text-sm">
                   Your Review = {review}
                 </label>
@@ -247,7 +247,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                 <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
                   <h3 className="font-[600] text-white text-base text-center">
                     Reviews Will Save If Signed In. &emsp; &emsp;
-                    <Link href="/login" className="underline">
+                    <Link href="/login" className="underline whitespace-nowrap">
                       SIGN IN
                     </Link>
                   </h3>
@@ -262,7 +262,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               "flex flex-col w-full mvID1:w-2/5 mvID1:min-w-[349px] justify-center items-center"
             )}
           >
-            <div className="bg-blend-darken bg-black/70 backdrop-blur-sm rounded-3xl w-1/2 p-4 pt-2 min-w-[143px] flex flex-col mb-16 items-between">
+            <div className="bg-blend-darken bg-black/70 backdrop-blur-sm rounded-3xl w-[calc(100%-4rem)] mvID3:w-[calc(100%-12rem)] mvID2:w-1/2 p-4 pt-2 min-w-[143px] flex flex-col mb-16 items-between">
               <div className="mt-2">
                 <div className="flex flex-row flex-wrap justify-between">
                   <div className="font-semibold">
