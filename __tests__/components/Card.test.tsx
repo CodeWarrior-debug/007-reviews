@@ -112,4 +112,18 @@ describe('Card', () => {
     expect(link).toHaveClass('duration-300')
     expect(link).toHaveClass('hover:scale-105')
   })
+
+  it('should clamp the overview with an ellipsis when not hovered', () => {
+    render(<Card {...mockProps} />)
+    const overview = screen.getByText(mockProps.overview)
+    expect(overview).toHaveClass('line-clamp-5')
+    // A fixed height would cut the text before the clamp can add its ellipsis.
+    expect(overview).not.toHaveClass('h-28')
+  })
+
+  it('should show the whole overview in a scroll area on hover', () => {
+    render(<Card {...mockProps} />)
+    const overview = screen.getByText(mockProps.overview)
+    expect(overview).toHaveClass('hover:line-clamp-none', 'hover:h-28', 'hover:overflow-y-auto')
+  })
 })

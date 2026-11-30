@@ -58,7 +58,7 @@ export default function Card(props: CardProps) {
             <p
               className={cls(
                 redhatdisplay.className,
-                "overflow-clip text-gray-400 h-28 text-sm leading-tight hover:overflow-y-auto p-2 pl-0"
+                "line-clamp-5 text-gray-400 text-sm leading-tight pt-2 pr-2 mb-2 hover:line-clamp-none hover:h-28 hover:overflow-y-auto"
               )}
             >
               {overview}
