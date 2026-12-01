@@ -220,9 +220,11 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                   userReview={
                     Number.isNaN(parseFloat(review)) ? null : parseFloat(review)
                   }
-                  audienceReview={parseFloat(
-                    movieFacts.vote_average.toString()
-                  )}
+                  audienceReview={
+                    movieFacts.vote_average
+                      ? parseFloat(movieFacts.vote_average.toString())
+                      : null
+                  }
                 />
               </div>
               <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-full mvID2:w-auto flex flex-row items-center justify-center">

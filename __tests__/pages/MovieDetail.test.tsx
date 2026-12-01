@@ -46,9 +46,9 @@ vi.mock('../../components/Footer', () => ({
 }))
 
 vi.mock('../../components/OneMovieReview', () => ({
-  default: ({ userReview, audienceReview }: { userReview: number | null; audienceReview: number }) => (
+  default: ({ userReview, audienceReview }: { userReview: number | null; audienceReview: number | null }) => (
     <div data-testid="review-chart">
-      User: {userReview ?? 'none'}, Audience: {audienceReview}
+      User: {userReview ?? 'none'}, Audience: {audienceReview ?? 'none'}
     </div>
   ),
 }))
@@ -279,6 +279,11 @@ describe('MovieDetail Page', () => {
   it('should tell the rating chart when there is no user rating', () => {
     render(<MovieId movieFacts={mockMovieFacts} />)
     expect(screen.getByTestId('review-chart')).toHaveTextContent('User: none')
+  })
+
+  it('should tell the rating chart when the audience has not scored the movie', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
+    expect(screen.getByTestId('review-chart')).toHaveTextContent('Audience: none')
   })
 
   it('should say a movie with no audience score is not yet rated', () => {

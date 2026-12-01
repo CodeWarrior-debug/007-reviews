@@ -7,8 +7,14 @@ ChartJS.register(ChartDataLabels);
 interface OneMovieReviewProps {
   /** null when the viewer has not rated the movie; 0 is a real rating. */
   userReview: number | null;
-  audienceReview: number;
+  /** null when TMDB has no audience score yet, as with an unreleased film. */
+  audienceReview: number | null;
 }
+
+const gapBetween = (userReview: number | null, audienceReview: number | null) =>
+  userReview === null || audienceReview === null
+    ? null
+    : Math.abs(userReview - audienceReview);
 
 const OneMovieReview: React.FC<OneMovieReviewProps> = ({
   userReview,
@@ -50,13 +56,14 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
         data: [
           userReview,
           audienceReview,
-          userReview === null ? null : Math.abs(userReview - audienceReview),
+          gapBetween(userReview, audienceReview),
         ],
       },
     ],
   });
 
   useEffect(() => {
+    const gap = gapBetween(userReview, audienceReview);
     setUserData({
       labels: ["Me", "TMDB Audience", "Differential"],
       datasets: [
@@ -64,10 +71,8 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
           label: "Rating (out of 10)",
           data: [
             userReview === null ? null : userReview.toFixed(1),
-            audienceReview.toFixed(1),
-            userReview === null
-              ? null
-              : Math.abs(userReview - audienceReview).toFixed(1),
+            audienceReview === null ? null : audienceReview.toFixed(1),
+            gap === null ? null : gap.toFixed(1),
           ] as unknown as number[],
           backgroundColor: function (context: ScriptableContext<"bar">) {
             const chart = context.chart;

@@ -124,4 +124,14 @@ describe('OneMovieReview', () => {
     render(<OneMovieReview userReview={0} audienceReview={7.0} />)
     expect(chartData()).toEqual(['0.0', '7.0', '7.0'])
   })
+
+  it('should leave TMDB Audience and Differential empty when the audience has not scored the movie', () => {
+    render(<OneMovieReview userReview={7.0} audienceReview={null} />)
+    expect(chartData()).toEqual(['7.0', null, null])
+  })
+
+  it('should leave every bar empty when neither the viewer nor the audience has rated', () => {
+    render(<OneMovieReview userReview={null} audienceReview={null} />)
+    expect(chartData()).toEqual([null, null, null])
+  })
 })
