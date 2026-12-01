@@ -96,7 +96,10 @@ const Infographics = ({
     labels: displayMovies.map((movie: Movie) => movie.original_title),
     datasets: [
       {
-        data: displayMovies.map((movie: Movie) => movie.vote_average.toFixed(1)),
+        // TMDB reports 0 for a film nobody has scored yet; leave that bar empty.
+        data: displayMovies.map((movie: Movie) =>
+          movie.vote_average ? movie.vote_average.toFixed(1) : null
+        ),
         label: "Rating 0-10",
         backgroundColor: bgColorFn,
         pointBackgroundColor: "white",

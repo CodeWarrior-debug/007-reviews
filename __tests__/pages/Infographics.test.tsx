@@ -207,6 +207,20 @@ describe('Infographics Page', () => {
     expect(ratingsData).toContain('7.3')
   })
 
+  it('should leave the rating bar empty for a movie nobody has scored yet', () => {
+    const unreleased: Movie = {
+      id: 4,
+      original_title: 'Untitled James Bond Film',
+      vote_average: 0,
+      vote_count: 0,
+      popularity: 12.3,
+    }
+    render(<Infographics movies={[...mockMovies, unreleased]} />)
+    const dataElements = screen.getAllByTestId('chart-data')
+    expect(JSON.parse(dataElements[0].textContent || '[]')).toEqual(['7.8', '6.8', '7.3', null])
+    expect(JSON.parse(dataElements[1].textContent || '[]')).toEqual([15000, 12000, 10000, 0])
+  })
+
   it('should display vote counts in votes chart', () => {
     render(<Infographics movies={mockMovies} />)
     const dataElements = screen.getAllByTestId('chart-data')
