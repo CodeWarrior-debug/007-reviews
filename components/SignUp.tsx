@@ -47,20 +47,22 @@ const SignUp: React.FC = () => {
         <input
           type="email"
           placeholder="Enter your email"
+          aria-label="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="bg-[#252429] border border-[#BF953F]/30 rounded-lg p-3 m-3 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#BF953F] transition-all duration-200"
+          className="bg-[#252429] border border-[#BF953F]/30 rounded-lg p-3 my-3 block w-full text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#BF953F] transition-all duration-200"
         ></input>
         <input
           type="password"
           placeholder="Enter your password"
+          aria-label="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="bg-[#252429] border border-[#BF953F]/30 rounded-lg p-3 m-3 text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#BF953F] transition-all duration-200"
+          className="bg-[#252429] border border-[#BF953F]/30 rounded-lg p-3 my-3 block w-full text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-[#BF953F] transition-all duration-200"
         ></input>
         <button
           type="submit"
-          className="bg-transparent border border-[#BF953F] text-[#FCF6ba] hover:bg-[#BF953F]/20 transition-all duration-300 font-semibold h-11 rounded pl-4 pr-4 m-2"
+          className="bg-transparent border border-[#BF953F] text-[#FCF6ba] hover:bg-[#BF953F]/20 transition-all duration-300 font-semibold h-11 rounded pl-4 pr-4 my-2"
         >
           Sign Up
         </button>
