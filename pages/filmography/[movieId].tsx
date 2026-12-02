@@ -19,6 +19,7 @@ import {
   formatMoney,
   formatProfit,
   formatRunTime,
+  hasAudienceScore,
   isReleased,
 } from "../../lib/filmFacts";
 
@@ -230,7 +231,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     Number.isNaN(parseFloat(review)) ? null : parseFloat(review)
                   }
                   audienceReview={
-                    movieFacts.vote_average
+                    hasAudienceScore(movieFacts.vote_average)
                       ? parseFloat(movieFacts.vote_average.toString())
                       : null
                   }
@@ -346,7 +347,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Avg Rating</p>
                   </div>
                   <div className="mb-3 ">
-                    {movieFacts.vote_average
+                    {hasAudienceScore(movieFacts.vote_average)
                       ? `${numeral(movieFacts.vote_average).format("0.0")} / 10`
                       : "Not yet rated"}
                   </div>

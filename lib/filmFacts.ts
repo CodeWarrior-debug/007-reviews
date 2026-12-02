@@ -23,6 +23,11 @@ export function isReleased(film: {
   return Boolean(film.release_date);
 }
 
+/** TMDB reports an average of 0, not a missing one, when nobody has voted yet. */
+export function hasAudienceScore(voteAverage: number): boolean {
+  return voteAverage > 0;
+}
+
 export function formatRunTime(minutes: number): string {
   return minutes > 0 ? `${(minutes / 60).toFixed(1)} HR` : UNKNOWN;
 }

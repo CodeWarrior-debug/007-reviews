@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { formatMoney, formatProfit, formatRunTime, isReleased, UNKNOWN } from '../../lib/filmFacts'
+import { formatMoney, formatProfit, formatRunTime, hasAudienceScore, isReleased, UNKNOWN } from '../../lib/filmFacts'
 
 // TMDB reports a figure it does not know yet (an unreleased film, a missing budget) as 0.
 describe('filmFacts', () => {
@@ -20,6 +20,16 @@ describe('filmFacts', () => {
 
     it('should show the unknown mark when TMDB has no figure', () => {
       expect(formatMoney(0)).toBe(UNKNOWN)
+    })
+  })
+
+  describe('hasAudienceScore', () => {
+    it('should be true once the audience has voted', () => {
+      expect(hasAudienceScore(7.3)).toBe(true)
+    })
+
+    it('should be false when TMDB reports 0 because nobody has voted', () => {
+      expect(hasAudienceScore(0)).toBe(false)
     })
   })
 

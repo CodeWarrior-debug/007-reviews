@@ -11,6 +11,7 @@ import Navbar from "../components/Navbar";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { fetchCollection, useCollectionMovies } from "../lib/queries/tmdb";
 import type { Movie } from "../lib/queries/tmdb";
+import { hasAudienceScore } from "../lib/filmFacts";
 ChartJS.register(ChartDataLabels);
 
 const montserrat = Montserrat({ style: "normal", subsets: ["latin"] });
@@ -96,9 +97,11 @@ const Infographics = ({
     labels: displayMovies.map((movie: Movie) => movie.original_title),
     datasets: [
       {
-        // TMDB reports 0 for a film nobody has scored yet; leave that bar empty.
+        // Leave the bar empty for a film nobody has scored yet.
         data: displayMovies.map((movie: Movie) =>
-          movie.vote_average ? movie.vote_average.toFixed(1) : null
+          hasAudienceScore(movie.vote_average)
+            ? movie.vote_average.toFixed(1)
+            : null
         ),
         label: "Rating 0-10",
         backgroundColor: bgColorFn,
