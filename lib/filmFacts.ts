@@ -8,6 +8,21 @@ import numeral from "numeral";
  */
 export const UNKNOWN = "—";
 
+/**
+ * Whether anyone can see the film yet. TMDB's own status is the source of
+ * truth: every status except "Released" (Rumored, Planned, In Production, Post
+ * Production, Canceled) means not yet, even when a release date has been
+ * announced. The collection list carries no status, so without one a release
+ * date is the best signal there is.
+ */
+export function isReleased(film: {
+  status?: string;
+  release_date?: string;
+}): boolean {
+  if (film.status) return film.status === "Released";
+  return Boolean(film.release_date);
+}
+
 export function formatRunTime(minutes: number): string {
   return minutes > 0 ? `${(minutes / 60).toFixed(1)} HR` : UNKNOWN;
 }

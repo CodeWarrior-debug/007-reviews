@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { formatMoney, formatProfit, formatRunTime, UNKNOWN } from '../../lib/filmFacts'
+import { formatMoney, formatProfit, formatRunTime, isReleased, UNKNOWN } from '../../lib/filmFacts'
 
 // TMDB reports a figure it does not know yet (an unreleased film, a missing budget) as 0.
 describe('filmFacts', () => {
@@ -20,6 +20,28 @@ describe('filmFacts', () => {
 
     it('should show the unknown mark when TMDB has no figure', () => {
       expect(formatMoney(0)).toBe(UNKNOWN)
+    })
+  })
+
+  describe('isReleased', () => {
+    it('should treat the TMDB status Released as released', () => {
+      expect(isReleased({ status: 'Released', release_date: '2012-10-26' })).toBe(true)
+    })
+
+    it.each(['Rumored', 'Planned', 'In Production', 'Post Production', 'Canceled'])(
+      'should treat the TMDB status %s as not released',
+      (status) => {
+        expect(isReleased({ status, release_date: '' })).toBe(false)
+      }
+    )
+
+    it('should let the status win over a release date that is already set', () => {
+      expect(isReleased({ status: 'Post Production', release_date: '2099-01-01' })).toBe(false)
+    })
+
+    it('should fall back to the release date when there is no status', () => {
+      expect(isReleased({ release_date: '2012-10-26' })).toBe(true)
+      expect(isReleased({ release_date: '' })).toBe(false)
     })
   })
 

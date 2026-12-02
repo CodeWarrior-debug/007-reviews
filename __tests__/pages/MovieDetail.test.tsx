@@ -71,6 +71,7 @@ interface MovieFacts {
   popularity: number
   homepage: string | null
   imdb_id: string | null
+  status?: string
 }
 
 describe('MovieDetail Page', () => {
@@ -90,6 +91,7 @@ describe('MovieDetail Page', () => {
     popularity: 45.5,
     homepage: 'http://skyfall-movie.com',
     imdb_id: 'tt1074638',
+    status: 'Released',
   }
 
   beforeEach(() => {
@@ -297,6 +299,25 @@ describe('MovieDetail Page', () => {
     const row = screen.getByText('Release Date').closest('.flex-wrap') as HTMLElement
     expect(row).toHaveTextContent('TBA')
     expect(row).not.toHaveTextContent('Unknown')
+  })
+
+  it('should not offer reviews for a film that is not released yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, status: 'Planned', release_date: '' }} />)
+    expect(screen.getByText('Reviews open once this film is released.')).toBeInTheDocument()
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Update Review' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Reviews Will Save If Signed In/)).not.toBeInTheDocument()
+  })
+
+  it('should not offer reviews for a film whose release date is still ahead', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, status: 'Post Production', release_date: '2099-01-01' }} />)
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+  })
+
+  it('should keep offering reviews for a released film', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(screen.getByRole('spinbutton')).toBeInTheDocument()
+    expect(screen.queryByText('Reviews open once this film is released.')).not.toBeInTheDocument()
   })
 
   it('should tell the rating chart when the audience has not scored the movie', () => {

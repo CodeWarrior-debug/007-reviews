@@ -15,7 +15,12 @@ import OneMovieReview from "../../components/OneMovieReview";
 import { Montserrat } from "next/font/google";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { fetchCollection, fetchMovie } from "../../lib/queries/tmdb";
-import { formatMoney, formatProfit, formatRunTime } from "../../lib/filmFacts";
+import {
+  formatMoney,
+  formatProfit,
+  formatRunTime,
+  isReleased,
+} from "../../lib/filmFacts";
 
 const montserrat = Montserrat({ style: "normal", subsets: ["latin"] });
 
@@ -35,6 +40,7 @@ interface MovieFacts {
   backdrop_path: string;
   homepage: string | null;
   imdb_id: string | null;
+  status?: string;
 }
 
 interface MovieIdProps {
@@ -50,6 +56,8 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const reviewRef = useRef<HTMLInputElement>(null);
+
+  const released = isReleased(movieFacts);
 
   const baseURL = "https://image.tmdb.org/t/p/original";
   const movie_w_backdrop_path = baseURL + `${movieFacts.backdrop_path}`;
@@ -228,37 +236,45 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                   }
                 />
               </div>
-              <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-full mvID2:w-auto flex flex-row items-center justify-center">
-                <label className="font-[600] mr-1 mvID4:mr-2 text-xs mvID2:text-sm">
-                  Your Review = {review}
-                </label>
-                <input
-                  id="rating"
-                  type="number"
-                  name="rating"
-                  min="0"
-                  max="10"
-                  className="w-12 h-11 mvID2:w-10 mvID2:h-6 text-sm font-semibold text-center text-black rounded "
-                  ref={reviewRef}
-                ></input>
-                <button
-                  className="h-11 mvID2:h-auto p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
-                  onClick={handleUpdateClick}
-                >
-                  Update Review
-                </button>
-              </div>
+              {released ? (
+                <>
+                  <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-full mvID2:w-auto flex flex-row items-center justify-center">
+                    <label className="font-[600] mr-1 mvID4:mr-2 text-xs mvID2:text-sm">
+                      Your Review = {review}
+                    </label>
+                    <input
+                      id="rating"
+                      type="number"
+                      name="rating"
+                      min="0"
+                      max="10"
+                      className="w-12 h-11 mvID2:w-10 mvID2:h-6 text-sm font-semibold text-center text-black rounded "
+                      ref={reviewRef}
+                    ></input>
+                    <button
+                      className="h-11 mvID2:h-auto p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
+                      onClick={handleUpdateClick}
+                    >
+                      Update Review
+                    </button>
+                  </div>
 
-              {isLoggedIn ? (
-                ""
+                  {isLoggedIn ? (
+                    ""
+                  ) : (
+                    <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
+                      <h3 className="font-[600] text-white text-base text-center">
+                        Reviews Will Save If Signed In. &emsp; &emsp;
+                        <Link href="/login" className="underline whitespace-nowrap">
+                          SIGN IN
+                        </Link>
+                      </h3>
+                    </div>
+                  )}
+                </>
               ) : (
-                <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
-                  <h3 className="font-[600] text-white text-base text-center">
-                    Reviews Will Save If Signed In. &emsp; &emsp;
-                    <Link href="/login" className="underline whitespace-nowrap">
-                      SIGN IN
-                    </Link>
-                  </h3>
+                <div className="mt-4 mb-8 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID2:w-auto text-center text-sm font-semibold">
+                  Reviews open once this film is released.
                 </div>
               )}
             </div>
