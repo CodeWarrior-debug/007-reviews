@@ -15,6 +15,7 @@ import OneMovieReview from "../../components/OneMovieReview";
 import { Montserrat } from "next/font/google";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { fetchCollection, fetchMovie } from "../../lib/queries/tmdb";
+import { formatMoney, formatProfit, formatRunTime } from "../../lib/filmFacts";
 
 const montserrat = Montserrat({ style: "normal", subsets: ["latin"] });
 
@@ -285,7 +286,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Run Time</p>
                   </div>
                   <div className="mb-3">
-                    {(movieFacts.runtime / 60).toFixed(1)} HR
+                    {formatRunTime(movieFacts.runtime)}
                   </div>
                 </div>
               </div>
@@ -307,7 +308,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Revenue</p>
                   </div>
                   <div className="mb-3">
-                    ${numeral(movieFacts.revenue).format("0,0")}
+                    {formatMoney(movieFacts.revenue)}
                   </div>
                 </div>
               </div>
@@ -318,10 +319,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Profit</p>
                   </div>
                   <div className="mb-3">
-                    $
-                    {numeral(movieFacts.revenue - movieFacts.budget).format(
-                      "0,0"
-                    )}
+                    {formatProfit(movieFacts.revenue, movieFacts.budget)}
                   </div>
                 </div>
               </div>
@@ -368,8 +366,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                     <p>Movie Budget</p>
                   </div>
                   <div className="mb-3">
-                    {" "}
-                    ${numeral(movieFacts.budget).format("0,0")}
+                    {formatMoney(movieFacts.budget)}
                   </div>
                 </div>
               </div>

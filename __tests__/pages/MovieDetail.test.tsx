@@ -281,6 +281,17 @@ describe('MovieDetail Page', () => {
     expect(screen.getByTestId('review-chart')).toHaveTextContent('User: none')
   })
 
+  it('should show a dash instead of zero for facts TMDB does not know yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, runtime: 0, revenue: 0, budget: 0 }} />)
+    const row = (label: string) => screen.getByText(label).closest('.flex-wrap') as HTMLElement
+    expect(row('Run Time')).toHaveTextContent('—')
+    expect(row('Revenue')).toHaveTextContent('—')
+    expect(row('Profit')).toHaveTextContent('—')
+    expect(row('Movie Budget')).toHaveTextContent('—')
+    expect(screen.queryByText('0.0 HR')).not.toBeInTheDocument()
+    expect(screen.queryByText('$0')).not.toBeInTheDocument()
+  })
+
   it('should tell the rating chart when the audience has not scored the movie', () => {
     render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
     expect(screen.getByTestId('review-chart')).toHaveTextContent('Audience: none')
