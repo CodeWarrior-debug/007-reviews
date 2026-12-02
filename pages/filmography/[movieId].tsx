@@ -55,7 +55,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
   const movie_w_backdrop_path = baseURL + `${movieFacts.backdrop_path}`;
 
   const dateStringToDate = (dateString: string) => {
-    if (!dateString) return "Unknown";
+    if (!dateString) return "TBA";
     try {
       const [yearStr, mthStr, dayStr] = dateString.split("-");
       return format(

@@ -52,7 +52,7 @@ export default function Card(props: CardProps) {
               {title}
             </h2>
             <div className="text-sm text-left indent-3 mt-2 mb-2 flex justify-around text-gray-300 font-semibold leading-none">
-              <div className="tracking-wider"> {release_date} </div>
+              <div className="tracking-wider"> {release_date || "TBA"} </div>
               <div className="tracking-wider">
                 {/* TMDB reports 0 when nobody has voted yet. */}
                 {vote_average ? `${vote_average.toFixed(1)} ★` : "Not yet rated"}

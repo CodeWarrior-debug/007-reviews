@@ -292,6 +292,13 @@ describe('MovieDetail Page', () => {
     expect(screen.queryByText('$0')).not.toBeInTheDocument()
   })
 
+  it('should say the release date is TBA when the film has none yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, release_date: '' }} />)
+    const row = screen.getByText('Release Date').closest('.flex-wrap') as HTMLElement
+    expect(row).toHaveTextContent('TBA')
+    expect(row).not.toHaveTextContent('Unknown')
+  })
+
   it('should tell the rating chart when the audience has not scored the movie', () => {
     render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
     expect(screen.getByTestId('review-chart')).toHaveTextContent('Audience: none')

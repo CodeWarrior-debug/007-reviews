@@ -127,6 +127,11 @@ describe('Card', () => {
     expect(overview).toHaveClass('hover:line-clamp-none', 'hover:h-28', 'hover:overflow-y-auto')
   })
 
+  it('should say the release date is TBA when the film has none yet', () => {
+    render(<Card {...mockProps} release_date="" vote_average={0} />)
+    expect(screen.getByText('TBA')).toBeInTheDocument()
+  })
+
   it('should say a film with no audience score is not yet rated', () => {
     render(<Card {...{ ...mockProps, release_date: '', vote_average: 0 }} />)
     expect(screen.getByText('Not yet rated')).toBeInTheDocument()
