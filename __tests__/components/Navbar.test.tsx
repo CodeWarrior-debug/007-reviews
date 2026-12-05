@@ -12,9 +12,11 @@ vi.mock('next/font/google', () => ({
   Montserrat: () => ({ className: 'mock-montserrat-font' }),
 }))
 
+const route = vi.hoisted(() => ({ pathname: '/' }))
+
 vi.mock('next/router', () => ({
   useRouter: () => ({
-    pathname: '/',
+    pathname: route.pathname,
   }),
 }))
 
@@ -23,6 +25,7 @@ import Navbar from '../../components/Navbar'
 describe('Navbar', () => {
   beforeEach(() => {
     localStorage.clear()
+    route.pathname = '/'
   })
 
   afterEach(() => {
@@ -98,5 +101,27 @@ describe('Navbar', () => {
 
     const mobileMenus = document.querySelectorAll('.sm\\:hidden')
     expect(mobileMenus.length).toBeGreaterThan(0)
+  })
+
+  // A block wrapper (e.g. <h2>) inside the gradient-text link leaves the label unpainted.
+  const desktopHomeLink = () => {
+    const labels = screen.getAllByText('HOME')
+    labels.forEach((label) => expect(label.tagName).toBe('A'))
+    return labels[labels.length - 1]
+  }
+
+  it('should paint the HOME label and underline it on the home page', () => {
+    render(<Navbar />)
+    const link = desktopHomeLink()
+    expect(link).toHaveClass('font-extrabold')
+    expect(link.querySelector('span')).toHaveClass('scale-x-100')
+  })
+
+  it('should paint the HOME label without an underline on other pages', () => {
+    route.pathname = '/filmography'
+    render(<Navbar />)
+    const link = desktopHomeLink()
+    expect(link).not.toHaveClass('font-extrabold')
+    expect(link.querySelector('span')).toHaveClass('scale-x-0')
   })
 })

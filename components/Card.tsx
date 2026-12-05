@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Red_Hat_Display, Plus_Jakarta_Sans } from "next/font/google";
 import cls from "classnames";
+import { hasAudienceScore } from "../lib/filmFacts";
 
 const redhatdisplay = Red_Hat_Display({ style: "normal", subsets: ["latin"] });
 const plusjakartasans = Plus_Jakarta_Sans({
@@ -28,14 +29,14 @@ export default function Card(props: CardProps) {
       <Link
         href={`./filmography/${movieId}`}
         key={movieId.toString()}
-        className="bg-[#1e1e1e] border border-[#3a3a3a] shadow-lg shadow-black/40 transition-all duration-300 rounded-2xl hover:border-[#8A8D8F] hover:shadow-xl hover:scale-105 aspect-[380/196] max-h-[11rem]"
+        className="bg-[#1e1e1e] border border-[#3a3a3a] shadow-lg shadow-black/40 transition-all duration-300 rounded-2xl hover:border-[#8A8D8F] hover:shadow-xl hover:scale-105 aspect-[380/196] max-h-[11rem] overflow-clip"
       >
         <div className="grid grid-cols-8 min-w-[340px] gap-2 rounded-md border-none  ">
           <div className="col-span-3 flex items-center shrink-0 relative">
             <Image
               src={poster_path}
               alt={title}
-              className="bg-cover rounded-l-2xl min-h-[11rem] max-h-[11rem]"
+              className="object-cover rounded-l-2xl min-h-[11rem] max-h-[11rem]"
               width={123}
               height={176}
               sizes="(max-width: 5160px) 20vw"
@@ -52,13 +53,17 @@ export default function Card(props: CardProps) {
               {title}
             </h2>
             <div className="text-sm text-left indent-3 mt-2 mb-2 flex justify-around text-gray-300 font-semibold leading-none">
-              <div className="tracking-wider"> {release_date} </div>
-              <div className="tracking-wider"> {vote_average.toFixed(1)} ★ </div>
+              <div className="tracking-wider"> {release_date || "TBA"} </div>
+              <div className="tracking-wider">
+                {hasAudienceScore(vote_average)
+                  ? `${vote_average.toFixed(1)} ★`
+                  : "Not yet rated"}
+              </div>
             </div>
             <p
               className={cls(
                 redhatdisplay.className,
-                "overflow-clip text-gray-400 h-28 text-sm leading-tight hover:overflow-y-auto p-2 pl-0"
+                "line-clamp-5 text-gray-400 text-sm leading-tight pt-2 pr-2 mb-2 hover:line-clamp-none hover:h-28 hover:overflow-y-auto"
               )}
             >
               {overview}

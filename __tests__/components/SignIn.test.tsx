@@ -36,6 +36,20 @@ describe('SignIn', () => {
     expect(screen.getByRole('button', { name: 'Log In' })).toBeInTheDocument()
   })
 
+  it('should label the email and password fields for screen readers', () => {
+    render(<SignIn />)
+
+    expect(screen.getByLabelText('Email')).toBe(screen.getByPlaceholderText('Email...'))
+    expect(screen.getByLabelText('Password')).toBe(screen.getByPlaceholderText('Password...'))
+  })
+
+  it('should let the fields fill the width of the card', () => {
+    render(<SignIn />)
+
+    expect(screen.getByPlaceholderText('Email...')).toHaveClass('w-full')
+    expect(screen.getByPlaceholderText('Password...')).toHaveClass('w-full')
+  })
+
   it('should update email field on input', () => {
     render(<SignIn />)
 

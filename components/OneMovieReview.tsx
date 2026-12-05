@@ -5,9 +5,16 @@ import ChartDataLabels from "chartjs-plugin-datalabels";
 ChartJS.register(ChartDataLabels);
 
 interface OneMovieReviewProps {
-  userReview: number;
-  audienceReview: number;
+  /** null when the viewer has not rated the movie; 0 is a real rating. */
+  userReview: number | null;
+  /** null when TMDB has no audience score yet, as with an unreleased film. */
+  audienceReview: number | null;
 }
+
+const gapBetween = (userReview: number | null, audienceReview: number | null) =>
+  userReview === null || audienceReview === null
+    ? null
+    : Math.abs(userReview - audienceReview);
 
 const OneMovieReview: React.FC<OneMovieReviewProps> = ({
   userReview,
@@ -26,10 +33,9 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
     if (!gradient || width !== chartWidth || height !== chartHeight) {
       width = chartWidth;
       height = chartHeight;
-      gradient = ctx.createLinearGradient(0, 0, 0, 450);
-      gradient.addColorStop(0, "rgba(255, 0,0, 0.5)");
-      gradient.addColorStop(0.5, "rgba(255, 0, 0, 0.25)");
-      gradient.addColorStop(1, "rgba(255, 0, 0, 0)");
+      gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      gradient.addColorStop(0, "rgba(255, 0, 0, 0.95)");
+      gradient.addColorStop(1, "rgba(255, 0, 0, 0.8)");
     }
     return gradient;
   };
@@ -48,24 +54,25 @@ const OneMovieReview: React.FC<OneMovieReviewProps> = ({
           return getGradient(ctx, chartArea);
         },
         data: [
-          userReview || 0,
+          userReview,
           audienceReview,
-          Math.abs(userReview - audienceReview),
+          gapBetween(userReview, audienceReview),
         ],
       },
     ],
   });
 
   useEffect(() => {
+    const gap = gapBetween(userReview, audienceReview);
     setUserData({
       labels: ["Me", "TMDB Audience", "Differential"],
       datasets: [
         {
           label: "Rating (out of 10)",
           data: [
-            userReview.toFixed(1),
-            audienceReview.toFixed(1),
-            Math.abs(userReview - audienceReview).toFixed(1),
+            userReview === null ? null : userReview.toFixed(1),
+            audienceReview === null ? null : audienceReview.toFixed(1),
+            gap === null ? null : gap.toFixed(1),
           ] as unknown as number[],
           backgroundColor: function (context: ScriptableContext<"bar">) {
             const chart = context.chart;

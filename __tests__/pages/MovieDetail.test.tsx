@@ -17,6 +17,11 @@ vi.mock('next/link', () => ({
   default: ({ children, href, className }: { children: React.ReactNode; href: string; className?: string }) => <a href={href} className={className}>{children}</a>,
 }))
 
+// next/head is inert outside Next, so render its children for React to hoist.
+vi.mock('next/head', () => ({
+  default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}))
+
 vi.mock('next/font/google', () => ({
   Montserrat: () => ({ className: 'mock-montserrat-font' }),
 }))
@@ -41,9 +46,9 @@ vi.mock('../../components/Footer', () => ({
 }))
 
 vi.mock('../../components/OneMovieReview', () => ({
-  default: ({ userReview, audienceReview }: { userReview: number; audienceReview: number }) => (
+  default: ({ userReview, audienceReview }: { userReview: number | null; audienceReview: number | null }) => (
     <div data-testid="review-chart">
-      User: {userReview}, Audience: {audienceReview}
+      User: {userReview ?? 'none'}, Audience: {audienceReview ?? 'none'}
     </div>
   ),
 }))
@@ -66,6 +71,7 @@ interface MovieFacts {
   popularity: number
   homepage: string | null
   imdb_id: string | null
+  status?: string
 }
 
 describe('MovieDetail Page', () => {
@@ -85,6 +91,7 @@ describe('MovieDetail Page', () => {
     popularity: 45.5,
     homepage: 'http://skyfall-movie.com',
     imdb_id: 'tt1074638',
+    status: 'Released',
   }
 
   beforeEach(() => {
@@ -269,6 +276,64 @@ describe('MovieDetail Page', () => {
     await waitFor(() => {
       expect(dialog.show).toHaveBeenCalled()
     })
+  })
+
+  it('should tell the rating chart when there is no user rating', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(screen.getByTestId('review-chart')).toHaveTextContent('User: none')
+  })
+
+  it('should show a dash instead of zero for facts TMDB does not know yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, runtime: 0, revenue: 0, budget: 0 }} />)
+    const row = (label: string) => screen.getByText(label).closest('.flex-wrap') as HTMLElement
+    expect(row('Run Time')).toHaveTextContent('—')
+    expect(row('Revenue')).toHaveTextContent('—')
+    expect(row('Profit')).toHaveTextContent('—')
+    expect(row('Movie Budget')).toHaveTextContent('—')
+    expect(screen.queryByText('0.0 HR')).not.toBeInTheDocument()
+    expect(screen.queryByText('$0')).not.toBeInTheDocument()
+  })
+
+  it('should say the release date is TBA when the film has none yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, release_date: '' }} />)
+    const row = screen.getByText('Release Date').closest('.flex-wrap') as HTMLElement
+    expect(row).toHaveTextContent('TBA')
+    expect(row).not.toHaveTextContent('Unknown')
+  })
+
+  it('should not offer reviews for a film that is not released yet', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, status: 'Planned', release_date: '' }} />)
+    expect(screen.getByText('Reviews open once this film is released.')).toBeInTheDocument()
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Update Review' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Reviews Will Save If Signed In/)).not.toBeInTheDocument()
+  })
+
+  it('should not offer reviews for a film whose release date is still ahead', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, status: 'Post Production', release_date: '2099-01-01' }} />)
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+  })
+
+  it('should keep offering reviews for a released film', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(screen.getByRole('spinbutton')).toBeInTheDocument()
+    expect(screen.queryByText('Reviews open once this film is released.')).not.toBeInTheDocument()
+  })
+
+  it('should tell the rating chart when the audience has not scored the movie', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
+    expect(screen.getByTestId('review-chart')).toHaveTextContent('Audience: none')
+  })
+
+  it('should say a movie with no audience score is not yet rated', () => {
+    render(<MovieId movieFacts={{ ...mockMovieFacts, vote_average: 0, vote_count: 0 }} />)
+    expect(screen.getByText('Not yet rated')).toBeInTheDocument()
+    expect(screen.queryByText('0.0 / 10')).not.toBeInTheDocument()
+  })
+
+  it('should name the browser tab after the movie', () => {
+    render(<MovieId movieFacts={mockMovieFacts} />)
+    expect(document.title).toBe('Skyfall | 007-Reviews')
   })
 
   it('should display formatted release date', () => {

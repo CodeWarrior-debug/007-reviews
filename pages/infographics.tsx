@@ -1,4 +1,5 @@
 import cls from "classnames";
+import Head from "next/head";
 import Footer from "../components/Footer";
 import React from "react";
 
@@ -10,6 +11,7 @@ import Navbar from "../components/Navbar";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { fetchCollection, useCollectionMovies } from "../lib/queries/tmdb";
 import type { Movie } from "../lib/queries/tmdb";
+import { hasAudienceScore } from "../lib/filmFacts";
 ChartJS.register(ChartDataLabels);
 
 const montserrat = Montserrat({ style: "normal", subsets: ["latin"] });
@@ -26,6 +28,12 @@ const Infographics = ({
 
   let width: number, height: number, gradient: CanvasGradient;
 
+  // The longest title renders about 18x as wide as its font size, so scale it
+  // to the screen: 24px where that fits, smaller on phones.
+  const titleFont = () => ({
+    size: Math.min(24, Math.floor((window.innerWidth - 32) / 18)),
+  });
+
   const getGradient = (
     ctx: CanvasRenderingContext2D,
     chartArea: ChartArea
@@ -35,10 +43,9 @@ const Infographics = ({
     if (!gradient || width !== chartWidth || height !== chartHeight) {
       width = chartWidth;
       height = chartHeight;
-      gradient = ctx.createLinearGradient(0, 0, 0, 450);
-      gradient.addColorStop(0, "rgba(255, 0,0, 0.5)");
-      gradient.addColorStop(0.5, "rgba(255, 0, 0, 0.25)");
-      gradient.addColorStop(1, "rgba(255, 0, 0, 0)");
+      gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+      gradient.addColorStop(0, "rgba(255, 0, 0, 0.95)");
+      gradient.addColorStop(1, "rgba(255, 0, 0, 0.8)");
     }
     return gradient;
   };
@@ -63,10 +70,14 @@ const Infographics = ({
           minRotation: 45,
         },
       },
-      y: { min: 0, max: 10 },
+      y: { min: 0, max: 10, ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -75,8 +86,9 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Reviews by Movie",
+        align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
@@ -85,7 +97,12 @@ const Infographics = ({
     labels: displayMovies.map((movie: Movie) => movie.original_title),
     datasets: [
       {
-        data: displayMovies.map((movie: Movie) => movie.vote_average.toFixed(1)),
+        // Leave the bar empty for a film nobody has scored yet.
+        data: displayMovies.map((movie: Movie) =>
+          hasAudienceScore(movie.vote_average)
+            ? movie.vote_average.toFixed(1)
+            : null
+        ),
         label: "Rating 0-10",
         backgroundColor: bgColorFn,
         pointBackgroundColor: "white",
@@ -106,9 +123,14 @@ const Infographics = ({
           minRotation: 45,
         },
       },
+      y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -118,8 +140,9 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Votes by Movie (TMDB)",
+        align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
@@ -149,9 +172,14 @@ const Infographics = ({
           minRotation: 45,
         },
       },
+      y: { ticks: { color: "#C0C2C9" } },
     },
     plugins: {
-      legend: { position: "top" as const },
+      legend: {
+        position: "top" as const,
+        align: "start" as const,
+        labels: { color: "#C0C2C9" },
+      },
       datalabels: {
         color: "#fff",
         rotation: 270,
@@ -160,8 +188,9 @@ const Infographics = ({
       title: {
         display: true,
         text: "007 Trending Score (TMDB) by Movie",
+        align: "start" as const,
         color: "#fff",
-        font: { size: 24 },
+        font: titleFont,
       },
     },
   };
@@ -182,65 +211,69 @@ const Infographics = ({
 
   return (
     <>
-      <div className="bg-[#161616] p-12 h-full min-h-screen w-full text-white grid grid-cols-12 ">
-        <div className="col-span-12">
-          <Navbar />
-        </div>
-        <div className="col-span-12">
-          <h1
-            className={cls(
-              montserrat.className,
-              "text-xl mvID4:text-4xl font-extrabold mt-8 mb-12 text-center"
-            )}
-          >
-            007 INFOGRAPHICS
-          </h1>
-        </div>
-        <div className="col-span-0 "></div>
-
-        <div className="grid w-full col-span-12 place-items-center">
-          <h3
-            className={cls(
-              montserrat.className,
-              "text-white text-center mb-8"
-            )}
-          >
-            {" "}
-            Hover/Touch Graphs For Details{" "}
-          </h3>
-
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsRatings}
-                data={dataRatings}
-                className="max-h-[500px]"
-              />
-            </div>
+      <Head>
+        <title>Infographics | 007-Reviews</title>
+      </Head>
+      <div className="bg-[#161616] min-h-screen w-full text-white">
+        {/* Outside the padded grid so it can stick for the whole page. */}
+        <Navbar />
+        <div className="grid grid-cols-12 px-4 pb-4 sm:px-12 sm:pb-12">
+          <div className="col-span-12">
+            <h1
+              className={cls(
+                montserrat.className,
+                "text-xl mvID4:text-4xl font-extrabold mt-8 mb-12 text-center"
+              )}
+            >
+              007 INFOGRAPHICS
+            </h1>
           </div>
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsVotes}
-                data={dataVotes}
-                className="max-h-[500px]"
-              />
+          <div className="col-span-0 "></div>
+
+          <div className="grid w-full col-span-12 place-items-center">
+            <h3
+              className={cls(
+                montserrat.className,
+                "text-white text-center mb-8"
+              )}
+            >
+              {" "}
+              Hover/Touch Graphs For Details{" "}
+            </h3>
+
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsRatings}
+                  data={dataRatings}
+                  className="max-h-[500px]"
+                />
+              </div>
             </div>
-          </div>
-          <div className="overflow-x-auto w-[80%] max-w-[1040px] mb-12">
-            <div className="min-w-[600px]">
-              <Bar
-                options={optionsPopularity}
-                data={dataPopularity}
-                className="max-h-[500px]"
-              />
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsVotes}
+                  data={dataVotes}
+                  className="max-h-[500px]"
+                />
+              </div>
             </div>
+            <div className="overflow-x-auto w-full sm:w-[80%] max-w-[1040px] mb-12">
+              <div className="min-w-[600px]">
+                <Bar
+                  options={optionsPopularity}
+                  data={dataPopularity}
+                  className="max-h-[500px]"
+                />
+              </div>
+            </div>
+
+            <Footer />
           </div>
 
-          <Footer />
+          <div className="col-span-0 "></div>
         </div>
-
-        <div className="col-span-0 "></div>
       </div>
     </>
   );

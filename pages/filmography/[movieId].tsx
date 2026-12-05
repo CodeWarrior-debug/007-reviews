@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import cls from "classnames";
 import Link from "next/link";
 import Image from "next/image";
+import Head from "next/head";
 import numeral from "numeral";
 import { useRef, useState, useEffect } from "react";
 import { getFirestore, getDoc, doc, updateDoc } from "firebase/firestore";
@@ -14,6 +15,13 @@ import OneMovieReview from "../../components/OneMovieReview";
 import { Montserrat } from "next/font/google";
 import type { GetStaticPaths, GetStaticProps } from "next";
 import { fetchCollection, fetchMovie } from "../../lib/queries/tmdb";
+import {
+  formatMoney,
+  formatProfit,
+  formatRunTime,
+  hasAudienceScore,
+  isReleased,
+} from "../../lib/filmFacts";
 
 const montserrat = Montserrat({ style: "normal", subsets: ["latin"] });
 
@@ -33,6 +41,7 @@ interface MovieFacts {
   backdrop_path: string;
   homepage: string | null;
   imdb_id: string | null;
+  status?: string;
 }
 
 interface MovieIdProps {
@@ -49,11 +58,13 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
   const db = getFirestore(app);
   const reviewRef = useRef<HTMLInputElement>(null);
 
+  const released = isReleased(movieFacts);
+
   const baseURL = "https://image.tmdb.org/t/p/original";
   const movie_w_backdrop_path = baseURL + `${movieFacts.backdrop_path}`;
 
   const dateStringToDate = (dateString: string) => {
-    if (!dateString) return "Unknown";
+    if (!dateString) return "TBA";
     try {
       const [yearStr, mthStr, dayStr] = dateString.split("-");
       return format(
@@ -134,6 +145,10 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
 
   return (
     <>
+      <Head>
+        <title>{`${movieFacts.title} | 007-Reviews`}</title>
+      </Head>
+
       <dialog>
         <span> Use a number equal to or between 0 and 10.</span>
       </dialog>
@@ -201,8 +216,8 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
           )}
         >
           <div className="flex flex-row w-full mvID1:w-3/5">
-            <div className="grid pl-8 pr-8 mvID3:pr-24 mvID3:pl-24 place-items-center">
-              <div className="w-4/5 p-4 mb-8 bg-black/70 backdrop-blur-sm bg-blend-darken rounded-3xl">
+            <div className="grid w-full mvID2:w-auto pl-8 pr-8 mvID3:pr-24 mvID3:pl-24 place-items-center">
+              <div className="w-full mvID2:w-4/5 p-4 mb-8 bg-black/70 backdrop-blur-sm bg-blend-darken rounded-3xl">
                 <p> In {movieFacts.title}... </p>
                 <br />
                 <p> {movieFacts.tagline} </p>
@@ -210,46 +225,57 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
                 <p className=""> {movieFacts.overview} </p>
               </div>
 
-              <div className="bg-[#252429] rounded-2xl w-[85%] mvID1:w-[400px] mvID1:h-[200px]">
+              <div className="bg-[#252429] rounded-2xl w-full mvID2:w-[85%] mvID1:w-[400px] mvID1:h-[200px]">
                 <OneMovieReview
-                  userReview={parseFloat(review) || 0}
-                  audienceReview={parseFloat(
-                    movieFacts.vote_average.toString()
-                  )}
+                  userReview={
+                    Number.isNaN(parseFloat(review)) ? null : parseFloat(review)
+                  }
+                  audienceReview={
+                    hasAudienceScore(movieFacts.vote_average)
+                      ? parseFloat(movieFacts.vote_average.toString())
+                      : null
+                  }
                 />
               </div>
-              <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-76 flex flex-row items-center">
-                <label className="font-[600] mr-1 mvID4:mr-2 text-xs mvID2:text-sm">
-                  Your Review = {review}
-                </label>
-                <input
-                  id="rating"
-                  type="number"
-                  name="rating"
-                  min="0"
-                  max="10"
-                  className="w-10 h-6 text-sm font-semibold text-center text-black rounded "
-                  ref={reviewRef}
-                ></input>
-                <button
-                  className="p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
-                  onClick={handleUpdateClick}
-                >
-                  Update Review
-                </button>
-              </div>
+              {released ? (
+                <>
+                  <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 mb-8 w-full mvID2:w-auto flex flex-row items-center justify-center">
+                    <label className="font-[600] mr-1 mvID4:mr-2 text-xs mvID2:text-sm">
+                      Your Review = {review}
+                    </label>
+                    <input
+                      id="rating"
+                      type="number"
+                      name="rating"
+                      min="0"
+                      max="10"
+                      className="w-12 h-11 mvID2:w-10 mvID2:h-6 text-sm font-semibold text-center text-black rounded "
+                      ref={reviewRef}
+                    ></input>
+                    <button
+                      className="h-11 mvID2:h-auto p-1 ml-1 text-xs font-semibold text-black bg-white rounded cursor-pointer mvID4:ml-2 z-60 mvID2:text-sm hover:bg-slate-800 hover:text-white w-28"
+                      onClick={handleUpdateClick}
+                    >
+                      Update Review
+                    </button>
+                  </div>
 
-              {isLoggedIn ? (
-                ""
+                  {isLoggedIn ? (
+                    ""
+                  ) : (
+                    <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
+                      <h3 className="font-[600] text-white text-base text-center">
+                        Reviews Will Save If Signed In. &emsp; &emsp;
+                        <Link href="/login" className="underline whitespace-nowrap">
+                          SIGN IN
+                        </Link>
+                      </h3>
+                    </div>
+                  )}
+                </>
               ) : (
-                <div className="mt-4 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID1:w-2/5 ">
-                  <h3 className="font-[600] text-white text-base text-center mb-8">
-                    Reviews Will Save If Signed In. &emsp; &emsp;
-                    <Link href="/login" className="underline">
-                      {" "}
-                      SIGN IN{" "}
-                    </Link>
-                  </h3>
+                <div className="mt-4 mb-8 bg-blend-darken bg-[#252429] rounded p-2 w-full mvID2:w-auto text-center text-sm font-semibold">
+                  Reviews open once this film is released.
                 </div>
               )}
             </div>
@@ -261,9 +287,9 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               "flex flex-col w-full mvID1:w-2/5 mvID1:min-w-[349px] justify-center items-center"
             )}
           >
-            <div className="bg-blend-darken bg-black/70 backdrop-blur-sm rounded-3xl w-1/2 p-4 pt-2 min-w-[143px] flex flex-col mb-16 items-between">
+            <div className="bg-blend-darken bg-black/70 backdrop-blur-sm rounded-3xl w-[calc(100%-4rem)] mvID3:w-[calc(100%-12rem)] mvID2:w-1/2 p-4 pt-2 min-w-[143px] flex flex-col mb-16 items-between">
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Movie</p>
                   </div>
@@ -272,18 +298,18 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Run Time</p>
                   </div>
                   <div className="mb-3">
-                    {(movieFacts.runtime / 60).toFixed(1)} HR
+                    {formatRunTime(movieFacts.runtime)}
                   </div>
                 </div>
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Release Date</p>
                   </div>
@@ -294,43 +320,42 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Revenue</p>
                   </div>
                   <div className="mb-3">
-                    ${numeral(movieFacts.revenue).format("0,0")}
+                    {formatMoney(movieFacts.revenue)}
                   </div>
                 </div>
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Profit</p>
                   </div>
                   <div className="mb-3">
-                    $
-                    {numeral(movieFacts.revenue - movieFacts.budget).format(
-                      "0,0"
-                    )}
+                    {formatProfit(movieFacts.revenue, movieFacts.budget)}
                   </div>
                 </div>
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold ">
                     <p>Avg Rating</p>
                   </div>
                   <div className="mb-3 ">
-                    {numeral(movieFacts.vote_average).format("0.0")} / 10
+                    {hasAudienceScore(movieFacts.vote_average)
+                      ? `${numeral(movieFacts.vote_average).format("0.0")} / 10`
+                      : "Not yet rated"}
                   </div>
                 </div>
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Votes</p>
                   </div>
@@ -341,7 +366,7 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>TMDB Trend Score</p>
                   </div>
@@ -353,13 +378,12 @@ const MovieId = ({ movieFacts }: MovieIdProps) => {
               </div>
 
               <div className="mt-2">
-                <div className="flex flex-row flex-wrap justify-between">
+                <div className="flex flex-row flex-wrap justify-between gap-x-4">
                   <div className="font-semibold">
                     <p>Movie Budget</p>
                   </div>
                   <div className="mb-3">
-                    {" "}
-                    ${numeral(movieFacts.budget).format("0,0")}
+                    {formatMoney(movieFacts.budget)}
                   </div>
                 </div>
               </div>

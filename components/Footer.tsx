@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="grid place-items-center mt-8 mb-4">
+    <footer className="grid place-items-center mt-8 pb-4">
       <div className="text-base font-light text-center">
         <span>
           <Link

@@ -3,6 +3,17 @@
 
 @tailwind utilities;
 
+@layer base {
+  /* Match the page background so overscrolling never shows white. */
+  html {
+    background-color: #161616;
+  }
+
+  body {
+    color: #fff;
+  }
+}
+
 
 
 @layer components{

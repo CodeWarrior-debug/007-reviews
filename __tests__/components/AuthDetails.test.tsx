@@ -117,7 +117,7 @@ describe('AuthDetails', () => {
     })
   })
 
-  it('should use dark theme for signed-out status box', () => {
+  it('should show signed-out status as plain text, not a button-like box', () => {
     mockOnAuthStateChanged.mockImplementation((auth: unknown, callback: (user: null) => void) => {
       callback(null)
       return vi.fn()
@@ -126,8 +126,9 @@ describe('AuthDetails', () => {
     render(<AuthDetails />)
 
     const statusText = screen.getByText('Currently Signed Out')
-    expect(statusText).toHaveClass('bg-[#252429]')
-    expect(statusText).toHaveClass('text-white')
+    expect(statusText).toHaveClass('text-gray-400')
+    expect(statusText).not.toHaveClass('bg-[#252429]')
+    expect(statusText).not.toHaveClass('ring-1')
   })
 
   it('should use gold-themed sign out button', async () => {

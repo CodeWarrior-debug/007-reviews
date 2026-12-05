@@ -14,7 +14,7 @@ export default function Error({ error, reset }: ErrorProps) {
 
   return (
     <div>
-      <h2 className="text-black">Something went wrong!</h2>
+      <h2 className="text-white">Something went wrong!</h2>
       <button onClick={() => reset()}>Try again</button>
     </div>
   );
